@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>GESBOX-Gestión de Usuarios</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <style>
+            body {
+                background-color: #f4f7f6;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            .btn-orange {
+                background-color: #FF8C00;
+                color: white;
+                font-weight: bold;
+                border: none;
+            }
+            .btn-orange:hover {
+                background-color: #e67e00;
+                color: white;
+            }
+            .card {
+                border: none;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+            .table thead {
+                background-color: #212529;
+                color: white;
+            }
+        </style>
+    </head>
+    <body class="container mt-5">
+    <h2 class="text-center mb-4 fw-bold">Registro de Usuarios-GESBOX</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card card-form p-4 bg-white">
+                <h5 class="fw-bold mb-3" th:text="${usuario.id == null ? 'Nuevo Usuario' : 'Editar Usuario'}">Nuevo Usuario</h5>
+                <form th:action="@{/guardar}" th:object="${usuario}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" placeholder="Nombre completo" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Correo</label>
+                        <input type="email" th:field="*{correo}" class="form-control" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" th:field="*{password}" class="form-control" placeholder="Mínimo 8 caracteres" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Plan</label>
+                        <select th:field="*{plan}" class="form-select">
+                            <option value="Estándar">Estándar</option>
+                            <option value="Premium">Premium</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" th:field="*{telefono}" class="form-control" placeholder="Digita tu número">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-orange w-100 fw-bold">Guardar Usuario</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card card-form p-4 bg-white">
+                <h5 class="fw-bold mb-3">Usuarios Registrados</h5>
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th> <th>Plan</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${usuarios}">
+                            <td th:text="${u.id}"></td>
+                            <td th:text="${u.nombre}"></td>
+                            <td th:text="${u.correo}"></td>
+                            <td>[[${u.telefono}]]</td>
+                            <td>
+                                <span class="badge" 
+                                      th:classappend="${u.plan == 'VIP' ? 'bg-warning text-dark' : 'bg-info text-dark'}" 
+                                      th:text="${u.plan}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{/editar/{id}(id=${u.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <a th:href="@{/eliminar/{id}(id=${u.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar usuario?')">Borrar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
